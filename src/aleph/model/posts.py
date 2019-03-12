@@ -8,6 +8,7 @@ class Post(BaseClass):
     COLLECTION = "posts"
 
     INDEXES = [Index("hash", unique=True), #IPFS hash
+               Index("sender"),
                Index("time", pymongo.DESCENDING),
                Index("time", pymongo.ASCENDING),
                Index("confirmation_height", pymongo.ASCENDING),
